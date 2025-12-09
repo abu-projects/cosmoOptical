@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Feature Demo | Cosmo Optical</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0b5e9a',
+                        'primary-dark': '#084a7a',
+                        secondary: '#f8f9fa',
+                        dark: '#00233d',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        heading: ['Jost', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans text-gray-700 antialiased bg-gray-50">
+    <div class="min-h-screen py-12">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-heading font-bold text-dark mb-4">Insurance Coverage Feature Demo</h1>
+                <p class="text-gray-600">Interactive demonstration of the insurance submission feature</p>
+            </div>
+
+            <!-- Demo Controls -->
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                <h2 class="text-2xl font-heading font-bold text-dark mb-4">Demo Controls</h2>
+                <div class="flex gap-4">
+                    <button onclick="toggleDemo(true)" class="flex-1 bg-green-500 text-white py-3 rounded-lg font-medium hover:bg-green-600 transition-colors">
+                        <i class="fas fa-eye mr-2"></i>Show Insurance Section
+                    </button>
+                    <button onclick="toggleDemo(false)" class="flex-1 bg-red-500 text-white py-3 rounded-lg font-medium hover:bg-red-600 transition-colors">
+                        <i class="fas fa-eye-slash mr-2"></i>Hide Insurance Section
+                    </button>
+                </div>
+                <p class="text-sm text-gray-500 mt-3">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    Toggle to see how the section appears/disappears based on product eligibility
+                </p>
+            </div>
+
+            <!-- Mock Product Info -->
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                <div class="flex items-start gap-6">
+                    <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=200&h=200&fit=crop" alt="Product" class="w-32 h-32 object-cover rounded-lg">
+                    <div class="flex-1">
+                        <span id="productBrand" class="text-sm text-gray-500 uppercase">Ray-Ban</span>
+                        <h3 id="productName" class="text-2xl font-heading font-bold text-dark mb-2">Ray-Ban Aviator Classic</h3>
+                        <div class="flex items-baseline gap-3 mb-3">
+                            <span id="productPrice" class="text-3xl font-bold text-primary">650 SAR</span>
+                            <span class="text-lg text-gray-400 line-through">850 SAR</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">
+                                <i class="fas fa-shield-alt mr-1"></i>Insurance Eligible
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insurance Section (The actual feature) -->
+            <div id="insuranceSection" class="bg-gradient-to-br from-green-50 to-blue-50 rounded-xl p-6 lg:p-10 border-2 border-green-200">
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="bg-green-500 text-white p-3 rounded-full flex-shrink-0">
+                            <i class="fas fa-shield-alt text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl lg:text-3xl font-heading font-bold text-dark mb-2">Covered by Your Insurance?</h3>
+                            <p class="text-base text-gray-700 leading-relaxed">If you have valid insurance coverage, submit your details and we'll review your eligibility. Our team will send you the final discounted price within 24 hours.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Option Selection -->
+                <div class="space-y-3 mb-4">
+                    <label class="flex items-center gap-3 p-4 bg-white rounded-lg border-2 border-gray-200 cursor-pointer hover:border-primary transition-colors">
+                        <input type="radio" name="insuranceOption" value="whatsapp" class="w-5 h-5 text-primary" onchange="showInsuranceOption('whatsapp')">
+                        <div class="flex-1">
+                            <div class="font-medium text-dark flex items-center gap-2">
+                                <i class="fab fa-whatsapp text-green-500"></i>
+                                Send Details via WhatsApp
+                            </div>
+                            <div class="text-xs text-gray-500 mt-1">Quick and easy - chat with our team directly</div>
+                        </div>
+                    </label>
+
+                    <label class="flex items-center gap-3 p-4 bg-white rounded-lg border-2 border-gray-200 cursor-pointer hover:border-primary transition-colors">
+                        <input type="radio" name="insuranceOption" value="upload" class="w-5 h-5 text-primary" onchange="showInsuranceOption('upload')">
+                        <div class="flex-1">
+                            <div class="font-medium text-dark flex items-center gap-2">
+                                <i class="fas fa-upload text-primary"></i>
+                                Upload Insurance ID
+                            </div>
+                            <div class="text-xs text-gray-500 mt-1">Submit your insurance card and details online</div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- WhatsApp Option Content -->
+                <div id="whatsappOption" class="hidden bg-white rounded-lg p-5 border border-gray-200">
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-700 mb-3">Click the button below to open WhatsApp. We'll prepare a message with your product details. Please also include:</p>
+                        <ul class="text-sm text-gray-600 space-y-1 ml-4">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-500 mt-1"></i>
+                                <span>Insurance company name</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-500 mt-1"></i>
+                                <span>Policy number / Insurance ID</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-500 mt-1"></i>
+                                <span>National ID number</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-500 mt-1"></i>
+                                <span>Photo of your insurance card</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="openWhatsAppInsurance()" class="w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-full font-medium transition-colors flex items-center justify-center gap-2 shadow-lg hover:shadow-xl">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                        Open WhatsApp & Send Details
+                    </button>
+                    <p class="text-xs text-gray-500 text-center mt-3">
+                        <i class="fas fa-lock mr-1"></i>
+                        Your information is secure and will only be used for insurance verification
+                    </p>
+                </div>
+
+                <!-- Upload Form Option Content -->
+                <div id="uploadOption" class="hidden bg-white rounded-lg p-5 border border-gray-200">
+                    <form id="insuranceForm" class="space-y-4" onsubmit="submitInsuranceForm(event)">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Full Name <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="fullName" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your full name">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Insurance Company <span class="text-red-500">*</span>
+                            </label>
+                            <select id="insuranceCompany" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">Select your insurance company</option>
+                                <option value="bupa">Bupa Arabia</option>
+                                <option value="tawuniya">Tawuniya</option>
+                                <option value="medgulf">MedGulf</option>
+                                <option value="alrajhi">Al Rajhi Takaful</option>
+                                <option value="saico">SAICO</option>
+                                <option value="walaa">Walaa Insurance</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Insurance Policy Number / ID <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="policyNumber" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your policy number">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                National ID Number <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="nationalId" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your national ID">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Upload Insurance Card <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <input type="file" id="insuranceCard" required accept="image/*,.pdf" class="hidden" onchange="updateFileName(this)">
+                                <label for="insuranceCard" class="flex items-center justify-center gap-2 w-full px-4 py-3 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-primary transition-colors bg-gray-50">
+                                    <i class="fas fa-cloud-upload-alt text-2xl text-gray-400"></i>
+                                    <div class="text-center">
+                                        <div class="text-sm font-medium text-gray-700" id="fileLabel">Click to upload or drag and drop</div>
+                                        <div class="text-xs text-gray-500">PNG, JPG or PDF (max. 5MB)</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                            <p class="text-xs text-gray-600 flex items-start gap-2">
+                                <i class="fas fa-info-circle text-blue-500 mt-0.5"></i>
+                                <span>We respect your privacy. Your insurance information is encrypted and securely stored. We only use it to verify your coverage and calculate your discount.</span>
+                            </p>
+                        </div>
+
+                        <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white py-3 rounded-full font-medium transition-colors flex items-center justify-center gap-2 shadow-lg hover:shadow-xl">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit for Insurance Review
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Success State -->
+                <div id="successState" class="hidden bg-white rounded-lg p-6 border border-green-200 text-center">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-check text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-heading font-bold text-dark mb-2">Insurance Details Received!</h4>
+                    <p class="text-gray-600 mb-4">Thank you for submitting your insurance information. Our team will review your coverage and send you the discounted price within 24 hours.</p>
+                    <div class="flex items-center justify-center gap-2 text-sm text-gray-500">
+                        <i class="fas fa-clock"></i>
+                        <span>Expected response time: 24 hours</span>
+                    </div>
+                    <button onclick="resetInsuranceForm()" class="mt-4 text-primary hover:underline text-sm font-medium">
+                        Submit another request
+                    </button>
+                </div>
+                </div>
+            </div>
+
+            <!-- Feature Highlights -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow p-6 text-center">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-mobile-alt text-green-500 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-dark mb-2">Mobile Friendly</h4>
+                    <p class="text-sm text-gray-600">Fully responsive design works perfectly on all devices</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6 text-center">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-lock text-blue-500 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-dark mb-2">Secure & Private</h4>
+                    <p class="text-sm text-gray-600">Your data is encrypted and handled securely</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6 text-center">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-bolt text-purple-500 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-dark mb-2">Fast Response</h4>
+                    <p class="text-sm text-gray-600">Get your discounted price within 24 hours</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="product-detail.js"></script>
+    <script>
+        function toggleDemo(show) {
+            const section = document.getElementById('insuranceSection');
+            if (show) {
+                section.classList.remove('hidden');
+                section.style.animation = 'slideInUp 0.5s ease-out';
+            } else {
+                section.style.animation = 'fadeOut 0.3s ease-out';
+                setTimeout(() => {
+                    section.classList.add('hidden');
+                }, 300);
+            }
+        }
+    </script>
+</body>
+</html>

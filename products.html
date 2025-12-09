@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Cosmo Optical</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0b5e9a',
+                        'primary-dark': '#084a7a',
+                        secondary: '#f8f9fa',
+                        dark: '#00233d',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        heading: ['Jost', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-sans text-gray-700 antialiased bg-gray-50">
+
+    <!-- Top Bar -->
+    <div class="bg-dark text-white py-2 text-xs border-b border-white/10">
+        <div class="container mx-auto px-4 lg:px-8 flex justify-between items-center">
+            <div class="hidden md:flex items-center gap-4">
+                <a href="mailto:info@cosmooptical.com" class="hover:text-white/80 transition-colors"><i class="far fa-envelope mr-1"></i> info@cosmooptical.com</a>
+                <a href="tel:00966500756633" class="hover:text-white/80 transition-colors"><i class="fab fa-whatsapp mr-1"></i> +966 50 075 6633</a>
+            </div>
+            <div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
+                <span class="hidden sm:inline">Free shipping on orders over 500 SAR</span>
+                <div class="flex items-center gap-3">
+                    <a href="#" class="hover:text-white/80 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-white/80 transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white/80 transition-colors"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 lg:px-8 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex-shrink-0">
+                <img src="assets/logo.avif" alt="Cosmo Optical" class="h-8 md:h-10 w-auto object-contain">
+            </a>
+            
+            <nav class="hidden lg:flex items-center gap-6">
+                <a href="index.html" class="text-dark font-medium hover:text-primary transition-colors text-sm uppercase tracking-wide">Home</a>
+                <a href="products.html" class="text-primary font-medium text-sm uppercase tracking-wide">Products</a>
+                <a href="#" class="text-dark font-medium hover:text-primary transition-colors text-sm uppercase tracking-wide">Offers</a>
+                <a href="#" class="text-dark font-medium hover:text-primary transition-colors text-sm uppercase tracking-wide">Contact</a>
+            </nav>
+            
+            <div class="flex items-center gap-3 md:gap-4">
+                <button class="p-2 hover:text-primary transition-colors text-lg"><i class="fas fa-search"></i></button>
+                <button class="p-2 hover:text-primary transition-colors text-lg hidden sm:block"><i class="far fa-user"></i></button>
+                <div class="relative">
+                    <button class="p-2 hover:text-primary transition-colors text-lg"><i class="fas fa-shopping-bag"></i></button>
+                    <span class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">0</span>
+                </div>
+                <button class="mobile-menu-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" onclick="toggleMenu()"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <span class="font-heading font-semibold text-lg">Menu</span>
+            <button class="mobile-menu-close" onclick="toggleMenu()">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <nav class="mobile-menu-nav">
+            <a href="index.html" class="mobile-menu-item">Home</a>
+            <a href="products.html" class="mobile-menu-item active">Products</a>
+            <a href="#" class="mobile-menu-item">Offers</a>
+            <a href="#" class="mobile-menu-item">Contact</a>
+        </nav>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="bg-white border-b">
+        <div class="container mx-auto px-4 lg:px-8 py-4">
+            <div class="flex items-center gap-2 text-sm">
+                <a href="index.html" class="text-gray-500 hover:text-primary">Home</a>
+                <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                <span class="text-dark font-medium">Products</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <!-- Sidebar Filters -->
+            <aside class="lg:w-64 flex-shrink-0">
+                <div class="bg-white rounded-lg shadow-sm p-6 sticky top-24">
+                    
+                    <!-- Mobile Filter Toggle -->
+                    <button onclick="toggleFilters()" class="lg:hidden w-full bg-primary text-white py-2 rounded-lg mb-4 flex items-center justify-center gap-2">
+                        <i class="fas fa-filter"></i> Filters
+                    </button>
+                    
+                    <div id="filterPanel" class="hidden lg:block">
+                        <h3 class="font-heading font-semibold text-lg mb-6">Filters</h3>
+                        
+                        <!-- Categories Filter -->
+                        <div class="mb-6 pb-6 border-b">
+                            <h4 class="font-medium text-sm mb-3 flex items-center justify-between cursor-pointer" onclick="toggleSection('categories')">
+                                <span>Categories</span>
+                                <i class="fas fa-chevron-down text-xs transition-transform" id="categories-icon"></i>
+                            </h4>
+                            <div id="categories-section" class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="category" value="sunglasses" onchange="applyFilters()">
+                                    <span class="text-sm text-gray-600 group-hover:text-primary">Sunglasses</span>
+                                    <span class="text-xs text-gray-400 ml-auto">(24)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="category" value="optical" onchange="applyFilters()">
+                                    <span class="text-sm text-gray-600 group-hover:text-primary">Optical Frames</span>
+                                    <span class="text-xs text-gray-400 ml-auto">(18)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="category" value="lenses" onchange="applyFilters()">
+                                    <span class="text-sm text-gray-600 group-hover:text-primary">Contact Lenses</span>
+                                    <span class="text-xs text-gray-400 ml-auto">(12)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="category" value="kids" onchange="applyFilters()">
+                                    <span class="text-sm text-gray-600 group-hover:text-primary">Kids Eyewear</span>
+                                    <span class="text-xs text-gray-400 ml-auto">(8)</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Brand Filter -->
+                        <div class="mb-6 pb-6 border-b">
+                            <h4 class="font-medium text-sm mb-3 flex items-center justify-between cursor-pointer" onclick="toggleSection('brands')">
+                                <span>Brand</span>
+                                <i class="fas fa-chevron-down text-xs transition-transform" id="brands-icon"></i>
+                            </h4>
+                            <div id="brands-section" class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="brand" value="rayban" onchange="applyFilters()">
+                                    <span class="text-sm text-gray-600 group-hover:text-primary">Ray-Ban</span>
+                                    <span class="text-xs text-gray-400 ml-auto">(15)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="brand" value="oakley" onchange="applyFilters()">
+                                    <span class="text-sm text-gray-600 group-hover:text-primary">Oakley</span>
+                                    <span class="text-xs text-gray-400 ml-auto">(12)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="brand" value="prada" onchange="applyFilters()">
+                                    <span class="text-sm text-gray-600 group-hover:text-primary">Prada</span>
+                                    <span class="text-xs text-gray-400 ml-auto">(10)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="brand" value="gucci" onchange="applyFilters()">
+                                    <span class="text-sm text-gray-600 group-hover:text-primary">Gucci</span>
+                                    <span class="text-xs text-gray-400 ml-auto">(8)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="brand" value="versace" onchange="applyFilters()">
+                                    <span class="text-sm text-gray-600 group-hover:text-primary">Versace</span>
+                                    <span class="text-xs text-gray-400 ml-auto">(7)</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Insurance Filter -->
+                        <div class="mb-6 pb-6 border-b">
+                            <h4 class="font-medium text-sm mb-3 flex items-center justify-between cursor-pointer" onclick="toggleSection('insurance')">
+                                <span>Insurance</span>
+                                <i class="fas fa-chevron-down text-xs transition-transform" id="insurance-icon"></i>
+                            </h4>
+                            <div id="insurance-section" class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="insurance" value="covered" onchange="applyFilters()">
+                                    <span class="text-sm text-gray-600 group-hover:text-primary flex items-center gap-1">
+                                        <i class="fas fa-shield-alt text-green-500 text-xs"></i> Insurance Covered
+                                    </span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="insurance" value="not-covered" onchange="applyFilters()">
+                                    <span class="text-sm text-gray-600 group-hover:text-primary">Not Covered</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Price Range -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-sm mb-3">Price Range (SAR)</h4>
+                            <div class="space-y-3">
+                                <input type="range" min="0" max="2000" value="2000" class="w-full" id="priceRange" oninput="updatePriceLabel()">
+                                <div class="flex justify-between text-xs text-gray-500">
+                                    <span>0 SAR</span>
+                                    <span id="priceLabel">2000 SAR</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Clear Filters -->
+                        <button onclick="clearFilters()" class="w-full border border-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-50 transition-colors text-sm">
+                            Clear All Filters
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Products Grid -->
+            <main class="flex-1">
+                
+                <!-- Toolbar -->
+                <div class="bg-white rounded-lg shadow-sm p-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div class="text-sm text-gray-600">
+                        Showing <span id="resultCount">62</span> products
+                    </div>
+                    
+                    <div class="flex items-center gap-4 w-full sm:w-auto">
+                        <label class="text-sm text-gray-600">Sort by:</label>
+                        <select id="sortSelect" onchange="sortProducts()" class="border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="featured">Featured</option>
+                            <option value="best-seller">Best Seller</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest</option>
+                            <option value="name-az">Name: A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Products will be dynamically loaded here -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center items-center gap-2 mt-8">
+                    <button onclick="changePage('prev')" id="prevBtn" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div id="paginationNumbers" class="flex gap-2">
+                        <!-- Page numbers will be dynamically loaded -->
+                    </div>
+                    <button onclick="changePage('next')" id="nextBtn" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark2 text-white pt-20 pb-10">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Col 1 -->
+                <div>
+                    <img src="assets/logo.avif" alt="Cosmo Optical"
+                        class="h-10 w-auto object-contain mb-6 brightness-0 invert">
+                    <p class="text-gray-400 leading-relaxed mb-6">Premium eyewear retailer seamlessly combining style,
+                        quality, and visual health for the modern individual.</p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"><i
+                                class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="font-heading font-medium text-xl mb-6">Shop</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="products.html" class="hover:text-primary transition-colors">Sunglasses</a></li>
+                        <li><a href="products.html" class="hover:text-primary transition-colors">Eyeglasses</a></li>
+                        <li><a href="products.html" class="hover:text-primary transition-colors">Contact Lenses</a></li>
+                        <li><a href="products.html" class="hover:text-primary transition-colors">Accessories</a></li>
+                        <li><a href="products.html" class="hover:text-primary transition-colors">New Arrivals</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="font-heading font-medium text-xl mb-6">Customer Care</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">Track Order</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Returns & Exchanges</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Shipping Policy</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="font-heading font-medium text-xl mb-6">Get in Touch</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-start gap-4">
+                            <i class="fas fa-map-marker-alt text-primary mt-1"></i>
+                            <span>Riyadh, Saudi Arabia<br>Olaya Street</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <i class="fas fa-phone-alt text-primary"></i>
+                            <span>+966 50 075 6633</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <i class="fas fa-envelope text-primary"></i>
+                            <span>info@cosmooptical.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">&copy; 2025 Cosmo Optical. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <i class="fab fa-cc-visa text-3xl text-gray-600"></i>
+                    <i class="fab fa-cc-mastercard text-3xl text-gray-600"></i>
+                    <i class="fab fa-apple-pay text-3xl text-gray-600"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+</body>
+</html>

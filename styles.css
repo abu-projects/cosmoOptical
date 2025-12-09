@@ -1,0 +1,312 @@
+/* Custom styles for animations and specific overrides */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 1s ease-out forwards;
+}
+
+/* Scrollbar hiding for cleaner look in mobile menu if needed */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Ensure smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Add any specific slider transition logic if moving to vanilla js slider */
+
+/* Slider dot animations */
+.slider-dot {
+  transition: all 0.3s ease;
+}
+
+.slider-dot.active {
+  width: 2rem;
+  background-color: white;
+}
+.bg-gray-50 {
+    background-color: rgb(191 223 255 / 14%) !important; 
+}
+
+.bg-dark2 {
+    background-color: #001829 !important;
+}
+
+/* Mega Menu Styles */
+.mega-menu-wrapper {
+  position: relative;
+}
+
+.mega-menu {
+  z-index: 1000;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.mega-menu h3 {
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.mega-menu ul li a {
+  display: flex;
+  align-items: center;
+  padding: 0.375rem 0;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.mega-menu ul li a:hover {
+  padding-left: 0.5rem;
+}
+
+.mega-menu ul li a span {
+  transition: all 0.2s ease;
+}
+
+.mega-menu ul li a:hover span {
+  background-color: #0b5e9a;
+  transform: scale(1.3);
+}
+
+
+/* Insurance Section Styles */
+#insuranceSection {
+  animation: slideInUp 0.5s ease-out;
+  box-shadow: 0 4px 20px rgba(34, 197, 94, 0.15);
+}
+
+#insuranceSection:hover {
+  box-shadow: 0 8px 30px rgba(34, 197, 94, 0.2);
+  transition: box-shadow 0.3s ease;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Radio button custom styling */
+input[type="radio"]:checked + div {
+  color: #0b5e9a;
+}
+
+input[type="radio"]:checked {
+  accent-color: #0b5e9a;
+}
+
+/* File upload hover effect */
+label[for="insuranceCard"]:hover {
+  background-color: #f0f9ff;
+}
+
+/* Form input focus states */
+#insuranceForm input:focus,
+#insuranceForm select:focus {
+  box-shadow: 0 0 0 3px rgba(11, 94, 154, 0.1);
+}
+
+/* Success animation */
+#successState .fa-check {
+  animation: checkmark 0.5s ease-in-out;
+}
+
+@keyframes checkmark {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Insurance option cards */
+label:has(input[type="radio"]:checked) {
+  border-color: #0b5e9a !important;
+  background-color: #f0f9ff;
+}
+
+/* Smooth transitions */
+#whatsappOption,
+#uploadOption,
+#successState {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mobile responsiveness for insurance section */
+@media (max-width: 640px) {
+  #insuranceSection {
+    padding: 1rem;
+  }
+  
+  #insuranceSection h3 {
+    font-size: 1.125rem;
+  }
+}
+
+/* Loading spinner animation */
+.fa-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile Menu Styles */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.mobile-menu-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 85%;
+  max-width: 400px;
+  height: 100%;
+  background-color: white;
+  z-index: 999;
+  transition: right 0.3s ease;
+  overflow-y: auto;
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.2);
+}
+
+.mobile-menu.active {
+  right: 0;
+}
+
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #00233d;
+  color: white;
+}
+
+.mobile-menu-close {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.mobile-menu-close:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.mobile-menu-nav {
+  padding: 1rem 0;
+}
+
+.mobile-menu-item {
+  display: block;
+  padding: 1rem 1.5rem;
+  color: #00233d;
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.mobile-menu-item:hover {
+  background-color: #f0f9ff;
+  color: #0b5e9a;
+  padding-left: 2rem;
+}
+
+.mobile-menu-item.active {
+  color: #0b5e9a;
+  background-color: #f0f9ff;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #00233d;
+  font-size: 1.25rem;
+  transition: color 0.2s ease;
+}
+
+.mobile-menu-toggle:hover {
+  color: #0b5e9a;
+}
+
+/* Show mobile menu toggle on small screens */
+@media (max-width: 1023px) {
+  .mobile-menu-toggle {
+    display: flex;
+  }
+}
+
+/* Prevent body scroll when mobile menu is open */
+body.mobile-menu-open {
+  overflow: hidden;
+}
